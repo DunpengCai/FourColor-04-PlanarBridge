@@ -1,0 +1,266 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=MatchLowercase]{Latin Modern Mono}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,graphicx}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\usepackage{xurl}
+\usepackage[colorlinks,allcolors=blue!55!black,
+  pdftitle={A Palette-Parametric Bridge from Plane Drawings to Map Colorings in Lean 4}]{hyperref}
+\usepackage{xcolor}
+\addbibresource{references.bib}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\dist}{\operatorname{dist}}
+\title{\sffamily A Palette-Parametric Bridge from Plane Drawings\\to Map Colorings in Lean 4}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We formalize a reusable reduction from vertex coloring of a geometrically
+embedded finite simple graph to coloring a simple map of the real plane. The
+main interface takes a coloring of one specific induced map with at most
+\(n\) colors and produces a proper graph coloring in \(\mathrm{Fin}(n)\).
+The construction separates geometric arcs, closed sites with private cores,
+and open regions with witnessed contacts. The site-to-region step holds
+in any locally connected metric space. The real-plane map theorem from a
+pinned upstream Lean port is used only by a separate application module.
+\end{abstract}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{dependencies.pdf}
+  \caption{Proof flow. The core ends at the palette-parametric transfer. The
+  four-color application additionally uses the upstream map theorem.}
+  \label{fig:flow}
+\end{figure}
+
+\section{Definitions and scope}
+
+Let \(G\) be a simple graph on a type \(V\). A plane drawing is an injection
+\(x \colon V \hookrightarrow \R^2\) with a continuous injective path
+\(\gamma_{uv}\colon[0,1]\to\R^2\) from \(x_u\) to \(x_v\) for each edge \(uv\).
+Reversing the edge reverses the path. Path images contain only their endpoints
+from the vertex set. Distinct unoriented edges can intersect only at common
+endpoints. \lean{IsPlaneEmbeddable G} asserts that there is such a drawing.
+The hypotheses allow an empty vertex type, isolated vertices and disconnected
+graphs. The fixed Mathlib revision provides simple graphs, paths and coloring
+APIs \cite{mathlib}. A targeted inspection found no matching plane drawing
+predicate in its \lean{SimpleGraph} directory. We use Mathlib
+\lean{Path.segment} in the straight-line constructor.
+
+For an edge \(vw\), its half-arc incident to \(v\) belongs to the closed site
+of \(v\), and its half-arc with the midpoint removed belongs to the private core.
+In symbols, with \(t\) in the unit interval,
+\[
+ S_v=\{x_v\}\cup\bigcup_{vw\in E(G)}
+       \gamma_{vw}([0,\tfrac12]),\qquad
+ C_v=\{x_v\}\cup\bigcup_{vw\in E(G)}
+       \gamma_{vw}([0,\tfrac12)).
+\]
+The union over neighbors is empty for an isolated vertex, leaving \(x_v\) in
+both sets.
+
+\begin{theorem}\label{thm:sites}
+A finite plane drawing determines a closed-site model and an open region model
+in the real plane.
+\end{theorem}
+
+To see the closed-site conditions, each compact half-arc has closed image
+and finitely many such images occur in \(S_v\). Each core consists of
+preconnected sets meeting at \(x_v\). For different vertices, the
+intersection rule handles different unoriented edges, including the case
+where they share a vertex. On the reverse of the same edge, membership in
+the private half would require a parameter \(t<\tfrac12\) while the other
+closed half requires \(1-t\le\tfrac12\). Injectivity and the reversal
+equation identify the parameters, so these requirements are incompatible.
+A midpoint lies in the closure of each endpoint core by continuity and
+density of its half-open interval at \(\tfrac12\). No other closed site
+contains it, by the vertex and edge intersection conditions.
+
+\begin{theorem}\label{thm:general}
+Given a finite closed-site model in a locally connected metric space, there
+are pairwise disjoint open preconnected regions, one containing each marked
+point. Each edge has a point in the closures of its two regions and outside
+every other region closure.
+\end{theorem}
+
+For each vertex \(v\), use the strict distance cell and its component through
+the marked point,
+\[
+ U_v=\{y\mid\forall w\ne v,\ \dist(y,S_v)<\dist(y,S_w)\},
+ \qquad R_v=\operatorname{Comp}_{U_v}(x_v).
+\]
+Here distance to a nonempty set is its infimum distance. A private core point
+has distance zero to its own site and strictly positive distance to each other
+site, because each other site is closed and omits it. It follows that
+\(C_v\subseteq U_v\). The preconnected core containing \(x_v\) is contained in
+\(R_v\). The cells are finite intersections of open conditions on continuous
+distance functions. Local connectedness makes the components of these open
+cells open. In the real plane the proof uses the open-interval neighborhood
+bases of \(\R\) and the product instance. Two different regions are disjoint
+because reciprocal strict distance inequalities are incompatible.
+
+An edge witness belongs to both core closures, which are contained in the
+corresponding region closures. For a third vertex \(z\), every point in
+\(\cl R_z\) satisfies the weak distance inequality against \(S_v\) by
+continuity. At the witness, distance to \(S_v\) is zero by closedness of the
+site and distance to \(S_z\) is strictly positive. This excludes it from
+\(\cl R_z\). The construction proves Theorem~\ref{thm:sites} by specialization.
+
+\section{Map semantics and coloring}
+
+For a real-plane region model \(R\), put \(m_R(p,q)\) if there is a vertex
+whose region contains both \(p\) and \(q\). Pairwise disjointness identifies the
+region of each covered point and gives transitivity. The map relation is
+symmetric. Fibers are either the corresponding open preconnected regions or
+empty. The implementation translates between the upstream ball-based
+topology and Mathlib's topology on \(\R\times\R\).
+
+\begin{theorem}\label{thm:map}
+The induced relation \(m_R\) is a simple map. Each edge \(vw\) yields an
+upstream adjacency between the points marked by \(v,w\).
+\end{theorem}
+
+The adjacency proof uses the contact in the two closures and the exclusion
+of every other closure. The two marked points cover the map regions incident
+at the witness, satisfying the upstream finite-incidence condition. Regions
+of nonadjacent graph vertices can have additional map adjacencies. The
+construction gives the direction from graph edges to map adjacencies.
+
+\begin{theorem}\label{thm:local}
+Let \(n\in\N\), and let \(R\) be a real-plane region model for \(G\).
+If \(\operatorname{ColorableWith}(n,m_R)\), then there exists a proper
+vertex coloring \(V\to\mathrm{Fin}(n)\). If a finite palette \(A\) has
+cardinality \(n\), a proper vertex coloring \(V\to A\) also exists.
+\end{theorem}
+
+The upstream coloring relation is consistent on each map region, separates
+adjacent regions, and is covered by \(n\) representatives. A marked vertex
+point belongs to the coloring domain. Choose one covering index for that
+point. Equal indices at adjacent vertices would put both marked points in
+the same coloring class by symmetry and transitivity, contradicting
+Theorem~\ref{thm:map} and the separation rule. Applying a palette equivalence
+preserves this inequality. With a region model already supplied, this
+argument places no finiteness hypothesis on \(V\).
+
+\begin{theorem}\label{thm:global}
+For every \(n\in\N\), a statement that every real-plane simple map admits
+at most \(n\) colors implies that every finite geometrically embeddable
+simple graph admits at most \(n\) colors.
+\end{theorem}
+
+Choose the drawing's region model by Theorem~\ref{thm:sites}, apply the
+map-coloring statement to the induced map, and use
+Theorem~\ref{thm:local}.
+
+\begin{theorem}\label{thm:zero}
+A graph has a \(\mathrm{Fin}(0)\)-coloring exactly when \(V\) is empty.
+For a given region model \(R\), its induced map has a zero-color
+coloring exactly when \(V\) is empty.
+\end{theorem}
+
+A coloring into an empty palette forces the vertex type to be empty, and
+an empty vertex type permits the empty coloring. For the map direction with
+an empty vertex type, the induced relation has empty domain, so the
+representative cover by zero indices is vacuous.
+
+\section{Compatibility and examples}
+
+\begin{theorem}\label{thm:natural}
+Drawings pull back along injective graph homomorphisms. Graph isomorphisms
+preserve geometric embeddability, and relabeling a region model along an
+isomorphism preserves its induced map. An equivalence of palettes induces
+an equivalence of proper colorings.
+\end{theorem}
+
+The first operation restricts the vertex injection and edge arcs. It applies
+to the inclusion of a connected component and to either direction of an
+isomorphism. A relabeling changes the witness of membership in a common
+region by the isomorphism and its inverse. The palette equivalence is
+Mathlib's \lean{SimpleGraph.recolorOfEquiv}.
+
+\begin{theorem}\label{thm:examples}
+The empty graph admits an empty drawing. The complete graph \(K_4\) admits
+a straight-line plane drawing with three edges incident to each vertex.
+\end{theorem}
+
+The \(K_4\) example places the vertices at \((0,0),(3,0),(0,3),(1,1)\).
+All six segments are certified using the affine path formula. Finite
+endpoint case splits reduce the forbidden-incidence claims to
+linear equations and inequalities over the reals. This small example
+exercises shared-endpoint and disjoint-endpoint cases of the definition.
+
+\section{Four-color application and verification}
+
+\begin{theorem}\label{thm:four}
+Every finite simple graph admitting a plane drawing as above has a
+proper \(\mathrm{Fin}(4)\)-coloring.
+\end{theorem}
+
+The application uses Theorem~\ref{thm:global} at \(n=4\) with
+\lean{FourColor.RealPlane.four_color}, exported by the pinned Barish
+port \cite{barish}. The upstream port transfers the Gonthier development
+\cite{gonthier,rocq} to Lean, carrying the 633 reducibility certificates
+from the combinatorial proof \cite{robertson}. Those certificates belong
+to the application's dependency closure. The generic bridge imports the
+map definitions without importing the final map theorem or the reducibility
+certificate collation. Figure~\ref{fig:flow} records this dependency split.
+
+The verification command explicitly builds the core and example modules,
+then separately builds the application. Its Lean audit prints the elaborated
+types and computes the transitive axiom set of each declaration listed in the
+theorem manifest. It compares the printed set with a separate whitelist check,
+which accepts only subsets of \lean{propext}, \lean{Classical.choice} and
+\lean{Quot.sound}. The logs record the transitive module imports for each
+scope. Endpoint replay, where recorded, trusts already built import modules
+during the replay \cite{leanvalidation}. The report accompanying a release
+binds the actual checks and their results to an exact source commit.
+
+The fixed-four geometric construction originated in FourColorStudy and is
+refactored here. The palette-parametric transfer, zero-color boundary cases,
+locally connected metric generalization, compatibility and examples are
+formalization contributions. The real-plane application retains the pinned
+upstream proof. The library leaves the converse from maps to graph drawings,
+exact equality of the graph and map adjacency relations, and any
+color theorem for other metric spaces outside its claims.
+
+\begin{table}[ht]
+  \small
+  \centering
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+  \toprule
+  Theorem & Declaration and module under \lean{FourColorBridge}\\
+  \midrule
+  \ref{thm:sites}& \lean{PlaneDrawing.toClosedSiteModel} (\lean{Geometry.Sites})\\
+  & \lean{PlaneDrawing.toPlaneRegionModel} (\lean{Geometry.PlaneRegions})\\
+  \ref{thm:general}& \lean{ClosedSiteModel.toRegionModel} (\lean{Regions.Voronoi})\\
+  \ref{thm:map}& \lean{PlaneRegionModel.simpleMap}, \lean{PlaneRegionModel.adjacent_of_adj} (\lean{Regions.RealMap})\\
+  \ref{thm:local}& \lean{PlaneRegionModel.colorableOfMapColorable} (\lean{ColorTransfer})\\
+  & \lean{PlaneRegionModel.mapColorable_to_palette} (\lean{PaletteEquiv})\\
+  \ref{thm:global}& \lean{graphNColorStatement_of_mapNColorStatement} (\lean{ColorTransfer})\\
+  \ref{thm:zero}& \lean{colorable_zero_iff_isEmpty},\\
+  & \lean{PlaneRegionModel.mapColorable_zero_iff_isEmpty} (\lean{ColorTransfer})\\
+  \ref{thm:natural}& \lean{PlaneDrawing.comap} (\lean{Geometry.Drawing})\\
+  & \lean{isPlaneEmbeddable_iff_of_iso}, \lean{PlaneRegionModel.toMap_relabel} (\lean{Naturality})\\
+  & \lean{coloringPaletteEquiv} (\lean{PaletteEquiv})\\
+  \ref{thm:examples}& \lean{Examples.emptyDrawing}, \lean{Examples.k4_embeddable} (\lean{Examples})\\
+  \ref{thm:four}& \lean{fourColorGeometric} (\lean{FourColorApplication})\\
+  \bottomrule
+  \end{tabularx}
+  \caption{Paper results and the corresponding Lean declarations. The machine-readable
+  theorem manifest gives the full names and scope for the audit.}
+\end{table}
+
+\printbibliography
+\end{document}

@@ -1,0 +1,7 @@
+/.lake/
+/upstream/fourcolor/.lake/
+/_dev/
+/_write_initial.py
+/reports/logs/
+/paper/build/
+/artifacts/

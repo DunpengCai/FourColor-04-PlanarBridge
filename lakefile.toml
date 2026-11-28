@@ -1,0 +1,11 @@
+name = "FourColorBridge"
+version = "0.1.0"
+defaultTargets = ["FourColorBridge"]
+
+[[require]]
+name = "FourColorPlanarity"
+path = "upstream/fourcolor"
+
+[[lean_lib]]
+name = "FourColorBridge"
+roots = ["FourColorBridge"]

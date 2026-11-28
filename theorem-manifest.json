@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "verificationStatus": "pending clean acceptance for this source candidate",
+  "verificationOutput": "<logDirectory>/<scope>-proof-dependencies.json provides the kernel-elaborated signatures and audited transitive axioms",
+  "declarations": [
+    {
+      "article": "1",
+      "scope": "Core",
+      "module": "FourColorBridge.Geometry.PlaneRegions",
+      "name": "FourColorBridge.PlaneDrawing.toPlaneRegionModel",
+      "type": "{V : Type u} → [Finite V] → {G : SimpleGraph V} → PlaneDrawing G → PlaneRegionModel G",
+      "origin": "refactored from source GraphRegions",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "1",
+      "scope": "Core",
+      "module": "FourColorBridge.Geometry.PlaneRegions",
+      "name": "FourColorBridge.IsPlaneEmbeddable.nonempty_region_model",
+      "type": "{V : Type u} → [Finite V] → {G : SimpleGraph V} → IsPlaneEmbeddable G → Nonempty (PlaneRegionModel G)",
+      "origin": "refactored",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "1",
+      "scope": "Core",
+      "module": "FourColorBridge.Geometry.Sites",
+      "name": "FourColorBridge.PlaneDrawing.toClosedSiteModel",
+      "type": "{V : Type u} → {G : SimpleGraph V} → (D : PlaneDrawing G) → [Finite V] → ClosedSiteModel G (ℝ × ℝ)",
+      "origin": "refactored from source GraphSites",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "2",
+      "scope": "Core",
+      "module": "FourColorBridge.Regions.Voronoi",
+      "name": "FourColorBridge.ClosedSiteModel.toRegionModel",
+      "type": "{V : Type u} → {G : SimpleGraph V} → {X : Type v} → [MetricSpace X] → ClosedSiteModel G X → [Finite V] → [LocallyConnectedSpace X] → RegionModel G X",
+      "origin": "generalized source GraphVoronoi",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "3",
+      "scope": "Core",
+      "module": "FourColorBridge.Regions.RealMap",
+      "name": "FourColorBridge.PlaneRegionModel.simpleMap",
+      "type": "{V : Type u} → {G : SimpleGraph V} → (R : PlaneRegionModel G) → SimpleMap R.toMap",
+      "origin": "refactored",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "3",
+      "scope": "Core",
+      "module": "FourColorBridge.Regions.RealMap",
+      "name": "FourColorBridge.PlaneRegionModel.adjacent_of_adj",
+      "type": "{V : Type u} → {G : SimpleGraph V} → (R : PlaneRegionModel G) → {u v : V} → G.Adj u v → FourColor.RealPlane.Adjacent R.toMap (R.vertexPoint u) (R.vertexPoint v)",
+      "origin": "refactored",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "4",
+      "scope": "Core",
+      "module": "FourColorBridge.ColorTransfer",
+      "name": "FourColorBridge.PlaneRegionModel.colorableOfMapColorable",
+      "type": "{V : Type u} → {G : SimpleGraph V} → {n : ℕ} → (R : PlaneRegionModel G) → ColorableWith n R.toMap → G.Colorable n",
+      "origin": "generalized fixed-four source transfer",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "4",
+      "scope": "Core",
+      "module": "FourColorBridge.PaletteEquiv",
+      "name": "FourColorBridge.PlaneRegionModel.mapColorable_to_palette",
+      "type": "{V : Type u} → {G : SimpleGraph V} → (R : PlaneRegionModel G) → (α : Type v) → [Fintype α] → ColorableWith (Fintype.card α) R.toMap → Nonempty (G.Coloring α)",
+      "origin": "new interface over Mathlib equivalence",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "5",
+      "scope": "Core",
+      "module": "FourColorBridge.ColorTransfer",
+      "name": "FourColorBridge.graphNColorStatement_of_mapNColorStatement",
+      "type": "{n : ℕ} → MapNColorStatement n → GraphNColorStatement.{u} n",
+      "origin": "generalized",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "6",
+      "scope": "Core",
+      "module": "FourColorBridge.ColorTransfer",
+      "name": "FourColorBridge.colorable_zero_iff_isEmpty",
+      "type": "{V : Type u} → (G : SimpleGraph V) → G.Colorable 0 ↔ IsEmpty V",
+      "origin": "explicit zero boundary",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "6",
+      "scope": "Core",
+      "module": "FourColorBridge.ColorTransfer",
+      "name": "FourColorBridge.PlaneRegionModel.mapColorable_zero_iff_isEmpty",
+      "type": "{V : Type u} → {G : SimpleGraph V} → (R : PlaneRegionModel G) → ColorableWith 0 R.toMap ↔ IsEmpty V",
+      "origin": "explicit zero boundary",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "7",
+      "scope": "Core",
+      "module": "FourColorBridge.Geometry.Drawing",
+      "name": "FourColorBridge.PlaneDrawing.comap",
+      "type": "{V : Type u} → {W : Type v} → {G : SimpleGraph V} → {H : SimpleGraph W} → PlaneDrawing H → (f : G →g H) → Function.Injective f → PlaneDrawing G",
+      "origin": "existing restriction",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "7",
+      "scope": "Core",
+      "module": "FourColorBridge.Geometry.Drawing",
+      "name": "FourColorBridge.IsPlaneEmbeddable.connectedComponent",
+      "type": "{V : Type u} → {G : SimpleGraph V} → IsPlaneEmbeddable G → (C : G.ConnectedComponent) → IsPlaneEmbeddable C.toSimpleGraph",
+      "origin": "existing restriction",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "7",
+      "scope": "Core",
+      "module": "FourColorBridge.Naturality",
+      "name": "FourColorBridge.isPlaneEmbeddable_iff_of_iso",
+      "type": "{V : Type u} → {W : Type v} → {G : SimpleGraph V} → {H : SimpleGraph W} → G ≃g H → (IsPlaneEmbeddable G ↔ IsPlaneEmbeddable H)",
+      "origin": "new interface",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "7",
+      "scope": "Core",
+      "module": "FourColorBridge.Naturality",
+      "name": "FourColorBridge.PlaneRegionModel.toMap_relabel",
+      "type": "{V : Type u} → {W : Type v} → {G : SimpleGraph V} → {H : SimpleGraph W} → (R : PlaneRegionModel H) → (e : G ≃g H) → PlaneRegionModel.toMap (R.relabel e) = R.toMap",
+      "origin": "new interface",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "7",
+      "scope": "Core",
+      "module": "FourColorBridge.PaletteEquiv",
+      "name": "FourColorBridge.coloringPaletteEquiv",
+      "type": "{V : Type u} → (G : SimpleGraph V) → {α β : Type v} → α ≃ β → (G.Coloring α ≃ G.Coloring β)",
+      "origin": "Mathlib compatibility",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "8",
+      "scope": "Core",
+      "module": "FourColorBridge.Examples",
+      "name": "FourColorBridge.Examples.emptyDrawing",
+      "type": "{V : Type u} → [IsEmpty V] → (G : SimpleGraph V) → PlaneDrawing G",
+      "origin": "new example",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "8",
+      "scope": "Core",
+      "module": "FourColorBridge.Examples",
+      "name": "FourColorBridge.Examples.k4Drawing",
+      "type": "PlaneDrawing (⊤ : SimpleGraph (Fin 4))",
+      "origin": "new example",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "8",
+      "scope": "Core",
+      "module": "FourColorBridge.Examples",
+      "name": "FourColorBridge.Examples.k4_embeddable",
+      "type": "IsPlaneEmbeddable (⊤ : SimpleGraph (Fin 4))",
+      "origin": "new example",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "FourColor.RealPlane",
+        "pinned Mathlib"
+      ]
+    },
+    {
+      "article": "9",
+      "scope": "Application",
+      "module": "FourColorBridge.FourColorApplication",
+      "name": "FourColorBridge.fourColorGeometric",
+      "type": "GraphNColorStatement.{u} 4",
+      "origin": "uses pinned upstream theorem",
+      "dependencyBoundary": [
+        "FourColorBridge.Core",
+        "Solution",
+        "FourColor.FourColorThm",
+        "FourColor.Reducibility"
+      ]
+    }
+  ]
+}

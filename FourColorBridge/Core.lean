@@ -1,0 +1,2 @@
+import FourColorBridge.PaletteEquiv
+import FourColorBridge.Naturality

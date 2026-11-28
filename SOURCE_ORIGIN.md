@@ -1,0 +1,7 @@
+# Source origin
+
+The geometric starting point is the frozen tracked FourColorStudy source at aef0979891997ebd3be6a6b8de81eba5ae83a4e5. FourColorBridge/Geometry/Drawing.lean, Geometry/Sites.lean, Regions/RealMap.lean and Regions/Voronoi.lean adapt its GraphTarget, GraphSites, GraphRegions and GraphVoronoi modules. The strict-cell construction now takes an abstract space and the local coloring transfer now takes an arbitrary palette size. The frozen source was extracted and hashed outside the direction repository by the research coordinator. No proof output from FourColorStudy is a release build input.
+
+The full vendored directory upstream/fourcolor retains the copy pinned by the source baseline. Its recorded upstream Git revision is 20fa34599f5189dd569d96dd22f306c94ab1c446 of the Barish-directed Lean 4 port. The vendored LICENSE, NOTICE and LICENSES/CeCILL-B.txt preserve the project and Rocq notices. [Upstream pinned source](https://github.com/RBarish-UTokyo/FourColorTheorem-Lean4/tree/20fa34599f5189dd569d96dd22f306c94ab1c446)
+
+The compiler is Lean 4 v4.35.0-rc2. The Lake lockfile records Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55 and exact transitive base package revisions. The official cache command uses the checked-out pinned Mathlib cache tool and may reuse its documented local archive cache. Built artifacts of the vendored port and this project's modules are absent from the source archive. [Mathlib pin](https://github.com/leanprover-community/mathlib4/tree/065356127b1dc0016f66b7283ce0ce2c4055aa55)

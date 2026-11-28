@@ -1,0 +1,17 @@
+open Lean Elab Command
+
+elab "#bridge_audit " decl:ident : command => do
+  let name ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo decl
+  let axioms := (← collectAxioms name).qsort Name.lt
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  let forbidden := axioms.filter fun axiomName => !allowed.contains axiomName
+  unless forbidden.isEmpty do
+    throwErrorAt decl "'{name}' depends on forbidden axioms: {forbidden.toList}"
+  logInfo m!"BRIDGE_AXIOMS {name} {axioms.toList}"
+
+elab "#bridge_imports" : command => do
+  let env ← getEnv
+  for imported in env.allImportedModuleNames do
+    let name := imported.toString
+    if name == "Solution" || name.startsWith "FourColor." || name.startsWith "FourColorBridge." then
+      logInfo m!"BRIDGE_IMPORT {imported}"

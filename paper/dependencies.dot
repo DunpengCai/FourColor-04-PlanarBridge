@@ -1,0 +1,16 @@
+digraph Bridge {
+  graph [rankdir=LR bgcolor="transparent" nodesep=.19 ranksep=.3 pad=.07 fontname="Helvetica"];
+  node [shape=box style="rounded,filled" color="#385271" fillcolor="#eef4fa"
+        fontname="Helvetica" fontsize=9 margin=".09,.05"];
+  edge [color="#385271" penwidth=1.2 arrowsize=.58];
+  drawing [label="Plane drawing"];
+  sites [label="Closed sites\nand private cores"];
+  regions [label="Open regions"];
+  map [label="Simple map"];
+  local [label="Local transfer\nfor any palette size"];
+  old [label="Upstream Solution\n633 certificates" color="#995938" fillcolor="#f8efe8"];
+  app [label="FourColorApplication" color="#995938" fillcolor="#f8efe8"];
+  drawing -> sites -> regions -> map -> local;
+  local -> app;
+  old -> app [color="#995938"];
+}

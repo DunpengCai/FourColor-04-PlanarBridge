@@ -1,0 +1,8 @@
+FourColorBridge adapts the FourColorStudy geometry and graph transfer source.
+See SOURCE_ORIGIN.md and CONTRIBUTIONS.md for the exact source and roles.
+
+Local code is licensed under Apache-2.0. The upstream/fourcolor directory
+retains its LICENSE, NOTICE and LICENSES/CeCILL-B.txt. Its upstream notice
+credits the Lean port directed by Robert D. Barish, the Rocq work of Gonthier
+and collaborators, and the combinatorial work of Robertson, Sanders, Seymour
+and Thomas.
