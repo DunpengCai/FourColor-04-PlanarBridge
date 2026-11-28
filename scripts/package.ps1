@@ -14,7 +14,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 $root = Split-Path -Parent $PSScriptRoot
-$git = (Get-Command git.exe -CommandType Application).Source
+$git = (Get-Command git.exe -CommandType Application | Select-Object -First 1).Source
 $release = (New-Item -ItemType Directory -Path $ReleaseDirectory -Force).FullName
 $prefix = 'FourColor-04-PlanarBridge'
 $source = Join-Path $release 'source'

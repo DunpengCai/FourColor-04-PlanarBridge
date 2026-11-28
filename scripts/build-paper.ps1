@@ -13,11 +13,11 @@ if (!$OutputDirectory) {
 $out = (New-Item -ItemType Directory -Path $OutputDirectory -Force).FullName
 $source = Join-Path (Split-Path -Parent $PSScriptRoot) 'paper'
 $dot = if ($DotExecutable) { (Resolve-Path -LiteralPath $DotExecutable).Path } else {
-    (Get-Command dot.exe -CommandType Application).Source
+    (Get-Command dot.exe -CommandType Application | Select-Object -First 1).Source
 }
-$latexmk = (Get-Command latexmk.exe -CommandType Application).Source
+$latexmk = (Get-Command latexmk.exe -CommandType Application | Select-Object -First 1).Source
 $render = if ($PdfToPpmExecutable) { (Resolve-Path -LiteralPath $PdfToPpmExecutable).Path } else {
-    (Get-Command pdftoppm.exe -CommandType Application).Source
+    (Get-Command pdftoppm.exe -CommandType Application | Select-Object -First 1).Source
 }
 $ledger = Join-Path $out 'paper-commands.jsonl'
 if (Test-Path -LiteralPath $ledger) { throw "A previous paper build owns $ledger. Use a new output directory." }

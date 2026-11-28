@@ -16,7 +16,7 @@ $PSNativeCommandUseErrorActionPreference = $false
 . (Join-Path $PSScriptRoot 'BuildLock.ps1')
 
 $root = Split-Path -Parent $PSScriptRoot
-$lake = (Get-Command lake.exe -CommandType Application).Source
+$lake = (Get-Command lake.exe -CommandType Application | Select-Object -First 1).Source
 if (!$LogDirectory) {
     $LogDirectory = Join-Path $root ('reports/logs/verify-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
 }
